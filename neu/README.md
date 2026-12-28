@@ -1,2 +1,2 @@
 # Hoppolino
-Testseite, Fassung 0.6.8 Test. Das Spiel ist verschlüsselt und nur mit einem geheimen Link spielbar. Alle Rechte vorbehalten; Lizenzen der freien Bausteine: LIZENZEN.txt
+Testseite, Fassung 0.6.9 Test. Das Spiel ist verschlüsselt und nur mit einem geheimen Link spielbar. Alle Rechte vorbehalten; Lizenzen der freien Bausteine: LIZENZEN.txt
