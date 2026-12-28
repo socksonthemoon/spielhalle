@@ -13,6 +13,7 @@ async function oeffne(s) {
     const r = Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)), k = await crypto.subtle.importKey("raw", r, "AES-GCM", false, ["decrypt"]);
     const h = new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: d.slice(0, 12) }, k, d.slice(12)));
     merke.setze(s); if (location.hash.slice(1) !== s) history.replaceState(null, "", "#" + s);        // bleibt im Link, damit auch das Symbol auf dem Home-Bildschirm öffnet
+    window.hoppolinoHole = async n => { const a = await fetch(n, { cache: "no-cache" }); if (!a.ok) throw new Error(n); const b = await a.arrayBuffer(); return crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12) }, k, b.slice(12)); };
     document.open(); document.write(h); document.close();
   } catch { merke.setze(null); frage("Dieser Link passt nicht mehr. Bitte den aktuellen geheimen Link einfügen."); }
 }
