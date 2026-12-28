@@ -1,0 +1,21 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hoppolino Test"><link rel="apple-touch-icon" href="symbol.png"><link rel="icon" href="symbol.png"><title>Hoppolino Test</title>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;box-sizing:border-box;background:linear-gradient(#59b7e8,#c9ecd8 62%,#6cc06a 62%,#4fa95c);color:#1f4a38;font:600 19px/1.4 ui-rounded,system-ui,sans-serif;text-align:center}form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}[hidden]{display:none!important}input,button{font:inherit;padding:12px 18px;border:0;border-radius:99px}input{width:min(70vw,340px)}button{background:#e4572e;color:#fff}p{margin:0;max-width:30em}</style></head>
+<body><p id="t">Das Spiel wird geladen …</p><form id="f" hidden><input id="e" aria-label="Geheimer Link" placeholder="Geheimen Link einfügen" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Öffnen</button></form>
+<script>
+const t = document.getElementById("t"), f = document.getElementById("f"), N = "spielhalle-schluessel";
+const merke = { lies() { try { return localStorage.getItem(N); } catch { return null; } }, setze(v) { try { v ? localStorage.setItem(N, v) : localStorage.removeItem(N); } catch {} } };
+const suche = s => (/(?:^|#)([\w-]{43})$/.exec((s || "").trim()) || [])[1];
+const frage = s => { t.textContent = s; f.hidden = false; };
+async function oeffne(s) {
+  f.hidden = true; t.textContent = "Das Spiel wird geladen …"; let d;
+  try { const a = await fetch("spiel.bin", { cache: "no-cache" }); if (!a.ok) throw 0; d = await a.arrayBuffer(); } catch { return frage("Das Spiel konnte nicht geladen werden. Bitte Internetverbindung prüfen und neu öffnen."); }
+  try {
+    const r = Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)), k = await crypto.subtle.importKey("raw", r, "AES-GCM", false, ["decrypt"]);
+    const h = new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: d.slice(0, 12) }, k, d.slice(12)));
+    merke.setze(s); if (location.hash.slice(1) !== s) history.replaceState(null, "", "#" + s);        // bleibt im Link, damit auch das Symbol auf dem Home-Bildschirm öffnet
+    document.open(); document.write(h); document.close();
+  } catch { merke.setze(null); frage("Dieser Link passt nicht mehr. Bitte den aktuellen geheimen Link einfügen."); }
+}
+f.onsubmit = e => { e.preventDefault(); const s = suche(document.getElementById("e").value); s ? oeffne(s) : frage("Das ist nicht der vollständige geheime Link."); };
+const s = suche(location.hash) || merke.lies(); s ? oeffne(s) : frage("Dieses Spiel ist privat. Zum Öffnen brauchst du den geheimen Link.");
+</script></body></html>
