@@ -1,2 +1,2 @@
 # Moonaroo
-Testseite, Fassung 0.16.4 Test. Das Spiel ist verschlüsselt und nur mit einem geheimen Link spielbar. Alle Rechte vorbehalten; Lizenzen der freien Bausteine: LIZENZEN.txt
+Testseite, Fassung 0.16.5 Test. Das Spiel ist verschlüsselt und nur mit einem geheimen Link spielbar. Alle Rechte vorbehalten; Lizenzen der freien Bausteine: LIZENZEN.txt
