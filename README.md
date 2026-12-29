@@ -1,2 +1,2 @@
-# Hoppolino
-Testseite, Fassung 0.6.7. Das Spiel ist verschlüsselt und nur mit einem geheimen Link spielbar. Alle Rechte vorbehalten; Lizenzen der freien Bausteine: LIZENZEN.txt
+# Moonaroo
+Testseite, Fassung 0.18.1. Das Spiel ist verschlüsselt und nur mit einem geheimen Link spielbar. Alle Rechte vorbehalten; Lizenzen der freien Bausteine: LIZENZEN.txt
